@@ -1,0 +1,8 @@
+@model Equipamento
+@{ ViewData["Title"] = "Excluir equipamento"; }
+<div class="page-head"><h1>Excluir equipamento</h1></div>
+<div class="panel form-panel">
+    <p>Confirma a exclusão deste registro? Esta ação não poderá ser desfeita.</p>
+    <p><strong>Nome:</strong> @Model.Nome</p><p><strong>Código:</strong> @Model.Codigo</p>
+    <form asp-controller="Equipamentos" asp-action="Delete" asp-route-id="@Model.Id" method="post"><div class="form-actions"><button type="submit" class="btn danger">Confirmar exclusão</button><a class="btn" asp-controller="Equipamentos" asp-action="Index">Cancelar</a></div></form>
+</div>

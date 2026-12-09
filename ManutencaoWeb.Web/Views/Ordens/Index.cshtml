@@ -1,0 +1,18 @@
+@model IReadOnlyList<OrdemServico>
+@{ ViewData["Title"] = "Ordens de serviço"; }
+<div class="page-head"><div><span class="eyebrow">GERENCIAMENTO</span><h1>Ordens de serviço</h1><p>@Model.Count registro(s)</p></div><a class="btn primary" asp-controller="Ordens" asp-action="Create">Nova ordem</a></div>
+<div class="panel table-wrap">
+@if (Model.Count == 0)
+{
+    <p class="empty">Nenhum registro cadastrado. Use o botão acima para começar.</p>
+}
+else
+{
+    <table><thead><tr><th>Equipamento</th><th>Descrição</th><th>Abertura</th><th>Valor</th><th>Ações</th></tr></thead><tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td>@(item.Equipamento?.Nome ?? "—")</td><td>@item.Descricao</td><td>@item.DataAbertura.ToString("dd/MM/yyyy")</td><td>@item.Valor.ToString("C")</td><td class="actions"><a asp-controller="Ordens" asp-action="Edit" asp-route-id="@item.Id">Editar</a><a class="danger-link" asp-controller="Ordens" asp-action="Delete" asp-route-id="@item.Id">Excluir</a></td></tr>
+    }
+    </tbody></table>
+}
+</div>

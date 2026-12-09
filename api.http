@@ -1,0 +1,45 @@
+@host = http://localhost:5050
+@equipamentoId = 1
+@ordemId = 1
+
+### Antes de executar POST, cadastre um equipamento pela interface MVC.
+GET {{host}}/api/ordensservico
+
+### Buscar por ID
+GET {{host}}/api/ordensservico/{{ordemId}}
+
+### Criar (201)
+POST {{host}}/api/ordensservico
+Content-Type: application/json
+
+{
+  "equipamentoId": {{equipamentoId}},
+  "descricao": "Troca de rolamento",
+  "dataAbertura": "2026-12-09",
+  "valor": 350.00
+}
+
+### Atualizar (200)
+PUT {{host}}/api/ordensservico/{{ordemId}}
+Content-Type: application/json
+
+{
+  "equipamentoId": {{equipamentoId}},
+  "descricao": "Troca de rolamento e lubrificação",
+  "dataAbertura": "2026-12-09",
+  "valor": 425.50
+}
+
+### Rejeitar valor negativo (400)
+POST {{host}}/api/ordensservico
+Content-Type: application/json
+
+{
+  "equipamentoId": {{equipamentoId}},
+  "descricao": "Teste de validação",
+  "dataAbertura": "2026-12-09",
+  "valor": -10
+}
+
+### Excluir (204)
+DELETE {{host}}/api/ordensservico/{{ordemId}}

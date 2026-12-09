@@ -1,0 +1,11 @@
+@{ ViewData["Title"] = "Início"; }
+<section class="hero">
+    <span class="eyebrow">GESTÃO DE MANUTENÇÃO</span>
+    <h1>Equipamentos e serviços<br />em um só lugar.</h1>
+    <p>Cadastre os equipamentos da empresa e acompanhe as ordens de serviço de manutenção, seus custos e datas.</p>
+    <a class="btn primary" asp-controller="Ordens" asp-action="Create">Nova ordem de serviço</a>
+</section>
+<div class="cards">
+    <section class="panel"><span class="eyebrow">CADASTRO</span><h2>Equipamentos</h2><p>Organize os ativos por nome, código e data de aquisição.</p><a class="btn" asp-controller="Equipamentos" asp-action="Index">Gerenciar equipamentos</a></section>
+    <section class="panel"><span class="eyebrow">MOVIMENTAÇÃO</span><h2>Ordens de serviço</h2><p>Registre os serviços executados e os valores de manutenção.</p><a class="btn" asp-controller="Ordens" asp-action="Index">Gerenciar ordens</a></section>
+</div>

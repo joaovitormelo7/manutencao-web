@@ -1,0 +1,10 @@
+@model EquipamentoInput
+@{ ViewData["Title"] = "Editar equipamento"; }
+<div class="page-head"><div><span class="eyebrow">CADASTRO</span><h1>Editar equipamento</h1></div></div>
+<div class="panel form-panel">
+    <form asp-controller="Equipamentos" asp-action="Edit" asp-route-id="@ViewBag.Id" method="post">
+        <div asp-validation-summary="ModelOnly" class="validation"></div>
+        <partial name="_Fields" model="Model" />
+        <div class="form-actions"><button type="submit" class="btn primary">Salvar</button><a class="btn" asp-controller="Equipamentos" asp-action="Index">Cancelar</a></div>
+    </form>
+</div>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Manutenção Web</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header><nav class="nav wrap">
+        <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-mark">M</span> Manutenção Web</a>
+        <div class="nav-links"><a asp-controller="Equipamentos" asp-action="Index">Equipamentos</a><a asp-controller="Ordens" asp-action="Index">Ordens de serviço</a></div>
+    </nav></header>
+    <main class="wrap main">
+        @if (TempData["Sucesso"] is string sucesso) { <div class="alert success" role="status">@sucesso</div> }
+        @if (TempData["Erro"] is string erro) { <div class="alert error" role="alert">@erro</div> }
+        @RenderBody()
+    </main>
+    <footer class="wrap footer">Manutenção Web · Trabalho de Desenvolvimento em C# e .NET</footer>
+</body>
+</html>
